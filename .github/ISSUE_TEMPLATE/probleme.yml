@@ -1,0 +1,91 @@
+name: Signaler un problème
+description: Quelque chose ne marche pas dans Crépuscule
+title: "[Problème] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre deux minutes. **Cette page est publique** : ne colle jamais de clé d'API, de mot de passe ou de discussion privée, et regarde tes captures avant de les envoyer.
+  - type: dropdown
+    id: programme
+    attributes:
+      label: Quel programme ?
+      options:
+        - Crépuscule (la fenêtre)
+        - Crépuscule (terminal)
+        - Crépuscule Agent
+        - L'installateur
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Quelle version ?
+      description: Elle est écrite dans Réglages, et dans le nom du fichier téléchargé.
+      placeholder: "1.9.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: systeme
+    attributes:
+      label: Quel système ?
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu ou Debian
+        - Autre Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: fichier
+    attributes:
+      label: Quel fichier as-tu pris ?
+      options:
+        - installateur.exe
+        - portable.zip
+        - .deb
+        - .AppImage
+        - Je ne sais plus
+    validations:
+      required: true
+  - type: input
+    id: ia
+    attributes:
+      label: Quelle IA était reliée ?
+      description: Le service, le modèle, et si c'est une clé, un agent installé ou un modèle local. Jamais la clé elle-même.
+      placeholder: "Claude, par Claude Code"
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Que s'est-il passé ?
+      description: Ce que tu faisais, ce que tu attendais, et ce qui est arrivé. Recopie le message d'erreur s'il y en a un.
+    validations:
+      required: true
+  - type: textarea
+    id: refaire
+    attributes:
+      label: Comment le refaire ?
+      placeholder: |
+        1. J'ouvre…
+        2. Je clique sur…
+        3. …
+  - type: dropdown
+    id: frequence
+    attributes:
+      label: Ça arrive souvent ?
+      options:
+        - À chaque fois
+        - De temps en temps
+        - Une seule fois
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures d'écran
+      description: Glisse tes images ici, après avoir caché ce qui est privé.
+  - type: checkboxes
+    id: verification
+    attributes:
+      label: Avant d'envoyer
+      options:
+        - label: Il n'y a ni clé, ni mot de passe, ni discussion privée dans ce message.
+          required: true
